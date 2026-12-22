@@ -1,0 +1,654 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #1a1614;
+  color: #f5ebe0;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+.container {
+  max-width: 840px;
+  margin: 0 auto;
+  background-color: #26201d;
+  border: 4px solid #5c4738;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
+}
+
+/* --- 自販機ヒーロービジュアルエリア --- */
+.vending-hero {
+  background-color: #171311;
+  border: 3px solid #7a5c43;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 25px;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+.hero-stage {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #4a3c33;
+}
+
+/* ショーウィンドウ（2枚並びの背景写真） */
+.showcase-window {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background-color: #111;
+}
+
+.showcase-item {
+  position: relative;
+  /* ギター全体がゆったり見えるように高さを確保 */
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+}
+
+.showcase-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* 写真を暗くせず、ギターの輝きと草の緑を鮮明に表示 */
+  filter: contrast(1.06) saturate(1.08) brightness(0.98);
+  transition: transform 0.4s ease;
+}
+
+.hero-stage:hover .showcase-item img {
+  transform: scale(1.03);
+}
+
+/* ガラスの反射風のツヤ（控えめにして写真をクリアに見せる） */
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 40%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ギターの中央部分を避けて上下に配置するオーバーレイ */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 14px 16px;
+  /* 上端と下端だけにグラデーションを敷き、中央のギターは完全にクリアに見せる */
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 12, 10, 0.72) 0%,
+    rgba(15, 12, 10, 0) 32%,
+    rgba(15, 12, 10, 0) 68%,
+    rgba(15, 12, 10, 0.78) 100%
+  );
+  pointer-events: none;
+}
+
+.hero-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.machine-sub {
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #f4d58d;
+  background-color: rgba(158, 42, 43, 0.92);
+  padding: 2px 12px;
+  border-radius: 20px;
+  border: 1px solid #e09f3e;
+  margin-bottom: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+.main-title {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.95),
+    0 0 12px rgba(255, 183, 3, 0.9),
+    0 0 25px rgba(224, 159, 62, 0.8);
+}
+
+.hero-bottom {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.catch-copy {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #fff8eb;
+  background-color: rgba(20, 16, 14, 0.82);
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(224, 159, 62, 0.6);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  line-height: 1.55;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.6);
+}
+
+.mobile-break {
+  display: none;
+}
+
+/* 自販機の値札風タグ（上部に配置して下部キャッチと重ならないように調整） */
+.price-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  background-color: rgba(20, 16, 14, 0.85);
+  color: #f4d58d;
+  border: 1px solid #e09f3e;
+  font-size: 0.65rem;
+  font-weight: bold;
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* スマホ画面での調整 */
+@media (max-width: 650px) {
+  .showcase-window {
+    grid-template-columns: 1fr;
+  }
+  .showcase-item {
+    aspect-ratio: 16 / 10;
+  }
+  .main-title {
+    font-size: 1.55rem;
+  }
+  .catch-copy {
+    font-size: 0.78rem;
+    padding: 6px 10px;
+  }
+  .mobile-break {
+    display: initial;
+  }
+  .shuffle-btn {
+    text-align: center;
+    white-space: normal;
+  }
+  .price-tag {
+    top: auto;
+    bottom: 6px;
+    right: 6px;
+  }
+}
+
+/* --- 自販機ボタングリッド（9個・3列×3行） --- */
+.power-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 0 22px;
+}
+
+.click-prompt {
+  position: absolute;
+  left: 15px;
+  bottom: calc(100% + 38px);
+  color: #ff2029;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  opacity: 0;
+}
+
+.button-grid.power-active .click-prompt {
+  animation: click-prompt-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes click-prompt-pulse {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 1; }
+}
+
+.power-btn {
+  min-width: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 13px;
+  border: 2px solid #8a6a4c;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #342923 0%, #211a17 100%);
+  color: #f4d58d;
+  cursor: pointer;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08), 0 3px 7px rgba(0, 0, 0, 0.45);
+}
+
+.power-btn:hover,
+.power-btn:focus-visible {
+  border-color: #e09f3e;
+  outline: none;
+}
+
+.power-label {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+.power-state {
+  padding: 2px 6px;
+  border: 1px solid #6e5645;
+  border-radius: 4px;
+  color: #cbbba0;
+  font-size: 0.65rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+}
+
+.power-on .power-state {
+  color: #f4d58d;
+  border-color: #e09f3e;
+}
+
+.power-on.power-active {
+  border-color: #e09f3e;
+  box-shadow: inset 0 0 12px rgba(224, 159, 62, 0.18), 0 0 10px rgba(224, 159, 62, 0.28);
+}
+
+.power-on.power-active .power-state {
+  background-color: #9e2a2b;
+  color: #fff8eb;
+  box-shadow: 0 0 7px rgba(224, 159, 62, 0.65);
+}
+
+.power-off.power-active .power-state {
+  background-color: #47372e;
+  color: #f4d58d;
+}
+
+.power-off .power-label {
+  color: #d7b6a3;
+}
+
+.power-return-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  padding: 10px 14px;
+  border: 2px solid #e09f3e;
+  border-radius: 24px;
+  background: rgba(38, 32, 29, 0.96);
+  color: #f4d58d;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.power-return-btn:focus-visible {
+  outline: 2px solid #fff8eb;
+  outline-offset: 3px;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.blues-btn {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(180deg, #3d332e 0%, #2b2320 100%);
+  border: 2px solid #6e5645;
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.1s, border-color 0.2s, filter 0.25s ease;
+}
+
+.music-buttons-dimmed .blues-btn {
+  filter: brightness(0.68);
+}
+
+.blues-btn:hover {
+  border-color: #e09f3e;
+}
+
+.blues-btn:active {
+  transform: scale(0.98);
+}
+
+.blues-btn.active {
+  border-color: #ff4d4d;
+  background: linear-gradient(180deg, #4a2c2a 0%, #301b1a 100%);
+}
+
+.btn-text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.style-name {
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: #f4d58d;
+}
+
+.artist-hint {
+  font-size: 0.75rem;
+  color: #cbbba0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.artist-hint-multiline {
+  white-space: normal;
+}
+
+/* ランプ表示 */
+.status-lamp {
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 0 8px;
+  border-radius: 4px;
+  background-color: #1c1715;
+  color: #7a6a5e;
+  border: 1px solid #4a3c33;
+  flex-shrink: 0;
+}
+
+.blues-btn.active .status-lamp {
+  background-color: #ff3b3b;
+  color: #fff;
+  border-color: #ff8080;
+  box-shadow: 0 0 8px #ff3b3b;
+}
+
+/* シャッフルボタン */
+.shuffle-area {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.shuffle-btn {
+  background-color: #9e2a2b;
+  color: #fff;
+  border: 2px solid #e09f3e;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, filter 0.25s ease;
+}
+
+.music-control-dimmed {
+  filter: brightness(0.68);
+}
+
+.shuffle-btn:hover {
+  background-color: #b83233;
+}
+
+.shuffle-btn.music-control-dimmed,
+.shuffle-btn.music-control-dimmed:hover {
+  background-color: #302722;
+  border-color: #574638;
+  color: #8c7c70;
+  filter: none;
+}
+
+/* プレースホルダー（初期画面） */
+.placeholder {
+  text-align: center;
+  padding: 35px 20px;
+  background-color: #1f1a17;
+  border-radius: 8px;
+  color: #8c7a6b;
+  border: 1px dashed #4a3c33;
+}
+
+/* 曲カード（取り出し口イメージ） */
+.track-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  background-color: #1f1a17;
+  padding: 25px;
+  border-radius: 10px;
+  border: 2px solid #5c4738;
+  align-items: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* レコード盤デザイン */
+.vinyl-wrapper {
+  flex: 0 0 180px;
+  margin: 0 auto;
+}
+
+.vinyl-disc {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #333 0%, #111 70%, #000 100%);
+  padding: 28px;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+  border: 3px solid #2e2e2e;
+}
+
+.vinyl-disc img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.vinyl-hole {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background-color: #1f1a17;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #555;
+}
+
+/* 再生中の回転アニメーション */
+.spinning {
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 曲情報テキスト */
+.track-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.genre-badge {
+  display: inline-block;
+  background-color: #e09f3e;
+  color: #1a1614;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.track-name {
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.artist-name {
+  font-size: 1.05rem;
+  color: #f4d58d;
+  margin-bottom: 12px;
+}
+
+.genre-desc {
+  font-size: 0.9rem;
+  color: #d6ccc2;
+  margin-bottom: 18px;
+}
+
+/* オーディオプレイヤー */
+#audioPlayer {
+  width: 100%;
+  height: 40px;
+  margin-top: 5px;
+  position: relative;
+  z-index: 10;
+}
+
+.error-msg {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+@media (max-width: 650px) {
+  .power-area {
+    gap: 12px;
+  }
+  .power-btn {
+    min-width: 0;
+    flex: 1;
+    max-width: 170px;
+  }
+}
+
+@media (min-width: 651px) {
+  .hero-stage {
+    display: flex;
+    flex-direction: column;
+  }
+  .showcase-item {
+    aspect-ratio: 4 / 2.8;
+  }
+  .hero-overlay {
+    position: static;
+    display: contents;
+    padding: 0;
+    background: none;
+  }
+  .hero-top {
+    order: -1;
+    margin-bottom: 12px;
+  }
+  .showcase-window {
+    order: 0;
+  }
+  .hero-bottom {
+    order: 1;
+    margin-top: 12px;
+  }
+  .main-title {
+    font-size: 2.7rem;
+  }
+  .catch-copy {
+    font-size: 1.25rem;
+    white-space: nowrap;
+  }
+  .machine-sub,
+  .price-tag,
+  .power-state,
+  .artist-hint,
+  .status-lamp,
+  .genre-badge,
+  .error-msg {
+    font-size: 0.875rem;
+  }
+  .blues-btn {
+    min-height: 100px;
+    padding: 18px 15px;
+  }
+  .btn-text {
+    flex: 1;
+    min-width: 0;
+    padding-right: 0;
+  }
+  .style-name {
+    font-size: 1.5rem;
+  }
+  .artist-hint {
+    font-size: 1.125rem;
+  }
+  .artist-hint-multiline {
+    width: 140%;
+    transform: scaleX(0.714);
+    transform-origin: left center;
+    white-space: nowrap;
+  }
+  .artist-hint-multiline br {
+    display: none;
+  }
+  .status-lamp {
+    font-size: 1rem;
+  }
+  .power-return-btn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-grid.power-active .click-prompt {
+    animation: none;
+    opacity: 1;
+  }
+}

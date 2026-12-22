@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ブルース I Love You!! - ブルース自動販売機</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- 自販機トップのヒーロービジュアルエリア -->
+    <header class="vending-hero">
+      
+      <!-- 2枚の写真を背景にしたタイトル＆キャッチのショーウィンドウ -->
+      <div class="hero-stage">
+        <div class="showcase-window">
+          <div class="showcase-item">
+            <img src="hero1.jpg" alt="メタルボディ・リゾネーターギター">
+            <span class="price-tag">DELTA STEEL</span>
+          </div>
+          <div class="showcase-item">
+            <img src="hero2.jpg" alt="ウッドボディ・リゾネーターギターとスライドバー">
+            <span class="price-tag">WOOD SPIDER</span>
+          </div>
+        </div>
+
+        <!-- ギターの中央部分を避けて上下に配置したタイトル＆キャッチ -->
+        <div class="hero-overlay">
+          <div class="hero-top">
+            <span class="machine-sub">BLUES VENDING MACHINE</span>
+            <h1 class="main-title">ブルース　I Love You!!</h1>
+          </div>
+
+          <div class="hero-bottom">
+            <p class="catch-copy">
+              あなたはどんなブルースが<br class="mobile-break">お好みですか？
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- マシンの電源スイッチ -->
+    <div class="power-area" aria-label="マシンの電源">
+      <button type="button" id="helloBtn" class="power-btn power-on" aria-label="Hello: マシンをオンにする" aria-pressed="false">
+        <span class="power-label">Hello</span>
+        <span class="power-state">ON</span>
+      </button>
+      <button type="button" id="byeBtn" class="power-btn power-off power-active" aria-label="Bye: マシンをオフにする" aria-pressed="true">
+        <span class="power-label">Bye</span>
+        <span class="power-state">OFF</span>
+      </button>
+    </div>
+
+    <!-- 9個の自販機ボタンがここに自動生成されます -->
+    <div id="buttonGrid" class="button-grid music-buttons-dimmed"></div>
+
+    <!-- シャッフルボタン -->
+    <div class="shuffle-area">
+      <button type="button" id="shuffleBtn" class="shuffle-btn">🎲 おまかせディグ<br class="mobile-break">（全曲シャッフル）</button>
+    </div>
+
+    <!-- 初期表示の案内 -->
+    <div id="placeholder" class="placeholder">
+      <p>上のボタンから聴きたいブルースを選んでください</p>
+    </div>
+
+    <!-- 曲情報＆プレイヤー表示エリア -->
+    <div id="trackCard" class="track-card hidden">
+      <div class="vinyl-wrapper">
+        <div id="vinylDisc" class="vinyl-disc">
+          <img id="artwork" src="" alt="ジャケット画像">
+          <div class="vinyl-hole"></div>
+        </div>
+      </div>
+
+      <div class="track-info">
+        <span id="genreBadge" class="genre-badge">STYLE BLUES</span>
+        <h2 id="trackName" class="track-name">曲名</h2>
+        <p id="artistName" class="artist-name">アーティスト名</p>
+        <p id="genreDesc" class="genre-desc">解説文がここに入ります。</p>
+
+        <!-- 音声プレイヤー -->
+        <audio id="audioPlayer" controls></audio>
+        <p id="errorMsg" class="error-msg hidden"></p>
+      </div>
+    </div>
+  </div>
+
+  <audio id="offSound" src="music2.MP3" preload="auto"></audio>
+  <button type="button" id="powerReturnBtn" class="power-return-btn hidden" aria-label="電源スイッチへ戻る">
+    電源スイッチへ ↑
+  </button>
+  <script src="script.js"></script>
+</body>
+</html>
